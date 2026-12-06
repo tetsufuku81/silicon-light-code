@@ -224,7 +224,7 @@ def plot(rows):
         "CIC: numpy": L("numpy (cumsum / diff)", "numpy（cumsum / diff）"),
     }
     style = {"Python": ("o", "-"), "loop": ("s", "--"), "numpy": ("^", "-")}
-    fig, axes = plt.subplots(3, 1, figsize=(7, 11), sharex=True, sharey=True)   # stacked: readable on phones
+    fig, axes = plt.subplots(3, 1, figsize=(7, 12), sharey=True)   # stacked: readable on phones
     for ax, (title, keys) in zip(axes, groups):
         for k in keys:
             m, ls = style["loop"] if "loop" in k else style["Python"] if "Python" in k else style["numpy"]
@@ -232,8 +232,8 @@ def plot(rows):
         ax.set_xscale("log"); ax.set_yscale("log")
         ax.set_title(title)
         ax.set_ylabel(L("throughput [Msamples/s]", "スループット [M サンプル/秒]"))
+        ax.set_xlabel(L("samples per call", "1 回に処理するサンプル数"))
         ax.legend(fontsize=10, loc="best")
-    axes[-1].set_xlabel(L("samples per call", "1 回に処理するサンプル数"))
     fig.tight_layout()
     fig.savefig("figures/fig1_throughput.png", dpi=150)
     plt.show()
