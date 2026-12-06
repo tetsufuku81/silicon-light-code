@@ -224,16 +224,16 @@ def plot(rows):
         "CIC: numpy": L("numpy (cumsum / diff)", "numpy（cumsum / diff）"),
     }
     style = {"Python": ("o", "-"), "loop": ("s", "--"), "numpy": ("^", "-")}
-    fig, axes = plt.subplots(1, 3, figsize=(13, 5.0), sharey=True)
+    fig, axes = plt.subplots(3, 1, figsize=(7, 11), sharex=True, sharey=True)   # stacked: readable on phones
     for ax, (title, keys) in zip(axes, groups):
         for k in keys:
             m, ls = style["loop"] if "loop" in k else style["Python"] if "Python" in k else style["numpy"]
             ax.plot(SIZES, [n / rows[n][k] / 1e6 for n in SIZES], marker=m, ls=ls, label=label[k])
         ax.set_xscale("log"); ax.set_yscale("log")
         ax.set_title(title)
-        ax.set_xlabel(L("samples per call", "1 回に処理するサンプル数"))
-        ax.legend(fontsize=9, loc="upper center", bbox_to_anchor=(0.5, -0.22), frameon=False)
-    axes[0].set_ylabel(L("throughput [Msamples/s]", "スループット [M サンプル/秒]"))
+        ax.set_ylabel(L("throughput [Msamples/s]", "スループット [M サンプル/秒]"))
+        ax.legend(fontsize=10, loc="best")
+    axes[-1].set_xlabel(L("samples per call", "1 回に処理するサンプル数"))
     fig.tight_layout()
     fig.savefig("figures/fig1_throughput.png", dpi=150)
     plt.show()
