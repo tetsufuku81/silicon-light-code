@@ -8,6 +8,9 @@
 | フォルダ | 記事 |
 |---|---|
 | `noise-shaping-python/` | [Python で見るノイズシェーピング — 量子化ノイズを帯域外へ追い出す](https://mig.tetsufuku-blog.com/posts/noise-shaping-python/) |
+| `oversampling-python/` | [Python で見るオーバーサンプリング — 余った速さを分解能に替える](https://mig.tetsufuku-blog.com/posts/oversampling-python/) |
+| `noise-shaping-ztransform/` | [Z 変換でノイズシェーピングの NTF を導く — なぜ 1-z⁻¹ なのか](https://mig.tetsufuku-blog.com/posts/noise-shaping-ztransform/) |
+| `python-numpy-speed/` | [numpy にすれば速い、は本当か — 素の Python と 3 つの DSP 処理で比べる](https://mig.tetsufuku-blog.com/posts/python-numpy-speed/) |
 
 ## 使い方
 

@@ -234,7 +234,7 @@ def plot(rows):
         ax.set_ylabel(L("throughput [Msamples/s]", "スループット [M サンプル/秒]"))
         ax.set_xlabel(L("samples per call", "1 回に処理するサンプル数"))
         ax.legend(fontsize=10, loc="best")
-    fig.tight_layout()
+    fig.tight_layout(h_pad=3.0)   # room between one panel's x label and the next panel's title
     fig.savefig("figures/fig1_throughput.png", dpi=150)
     plt.show()
 
