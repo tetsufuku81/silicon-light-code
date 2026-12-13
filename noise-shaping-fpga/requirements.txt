@@ -1,0 +1,3 @@
+numpy
+# On the Pynq-Z1, `pynq` is already provided by the PYNQ image (do not pip-install it).
+# The C baseline needs only a C compiler: `make` (gcc).
