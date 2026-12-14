@@ -116,10 +116,14 @@ def c_bench(n, repeat, exe="./dsp"):
     return res
 
 
-def measure_pl(x_list):
-    """PL over AXI DMA. Returns (pure Msps, transfer-included Msps) dicts. Board only."""
+def measure_pl(x_list, fclk_mhz=None):
+    """PL over AXI DMA. Returns (pure Msps, transfer-included Msps) dicts. Board only.
+    fclk_mhz optionally reprograms the fabric clock before timing; the bit-exact check
+    below guards against an overclock that stops producing correct results."""
     from pynq import Overlay, allocate, Clocks
     ol = Overlay(OVERLAY)
+    if fclk_mhz is not None:
+        Clocks.fclk0_mhz = fclk_mhz
     dma, ip = getattr(ol, DMA_NAME), getattr(ol, IP_NAME)
     fclk_hz = Clocks.fclk0_mhz * 1e6
     n = len(x_list)
@@ -154,6 +158,8 @@ def main():
     ap.add_argument("-n", type=int, default=1_000_000)
     ap.add_argument("--repeat", type=int, default=7)
     ap.add_argument("--no-pl", action="store_true", help="software only (no board / overlay)")
+    ap.add_argument("--fclk", type=float, default=None,
+                    help="set the PL fabric clock (MHz) before timing; actual (rounded) value is reported")
     args = ap.parse_args()
     n = args.n
 
@@ -175,7 +181,7 @@ def main():
 
     if not args.no_pl:
         try:
-            rows["PL (pure)"], rows["PL (xfer incl.)"] = measure_pl(x_list)
+            rows["PL (pure)"], rows["PL (xfer incl.)"] = measure_pl(x_list, args.fclk)
         except Exception as e:  # off-board: no pynq / overlay
             print(f"(PL skipped: {e})")
 
